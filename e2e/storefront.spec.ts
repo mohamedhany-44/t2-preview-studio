@@ -59,7 +59,7 @@ test('independent preview loads the logo, searches real products and switches la
   expect(response?.headers()['x-robots-tag']).toBe('noindex, nofollow');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-  await expect(page.locator('.product-card')).toHaveCount(14);
+  await expect(page.locator('.product-card')).toHaveCount(15);
   const logo = page.locator('.brand img');
   await expect(logo).toHaveAttribute('src', '/images/t2-logo.png');
   await expect(logo).toBeVisible();
@@ -70,7 +70,7 @@ test('independent preview loads the logo, searches real products and switches la
   await page.getByRole('textbox', { name: 'Search pieces' }).fill('no-such-product');
   await expect(page.getByRole('heading', { name: 'No matching pieces' })).toBeVisible();
   await page.getByRole('button', { name: 'Clear search', exact: true }).click();
-  await expect(page.locator('.product-card')).toHaveCount(14);
+  await expect(page.locator('.product-card')).toHaveCount(15);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });
@@ -183,11 +183,23 @@ test('sold-out shimmer suit shows its own fabric and photos', async ({ page }) =
  await expect(page.locator('.detail-price')).toContainText('900');
  await expect(page.locator('.gallery-thumbs button')).toHaveCount(2);
  await expect(page.locator('.detail-copy')).toContainText('shimmer fabric');
- await expect(page.locator('.color-option')).toHaveCount(1);
+ await expect(page.locator('.color-option')).toHaveCount(2);
  await page.getByRole('button',{name:'One size',exact:true}).click();
  await expect(page.getByRole('button',{name:'Out of stock',exact:true})).toBeDisabled();
  await page.getByRole('button',{name:'Red Shimmer Soirée Suit fabric and fit details',exact:true}).click();
  await expect(page.locator('.product-photo img')).toHaveAttribute('src','/images/products/red-shimmer-soiree-suit/detail.jpg');
+ await page.getByRole('link',{name:'Grey',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'Grey Shimmer Soirée Suit',exact:true})).toBeVisible();
+ await expect(page.locator('.detail-price')).toContainText('900');
+ await expect(page.locator('.gallery-thumbs button')).toHaveCount(2);
+ await expect(page.locator('.product-photo img')).toHaveAttribute('src','/images/products/grey-shimmer-soiree-suit/front.jpg');
+ await page.getByRole('button',{name:'One size',exact:true}).click();
+ await expect(page.getByRole('button',{name:'Out of stock',exact:true})).toBeDisabled();
+ await page.getByRole('button',{name:'Grey Shimmer Soirée Suit fabric and fit details',exact:true}).click();
+ await expect(page.locator('.product-photo img')).toHaveAttribute('src','/images/products/grey-shimmer-soiree-suit/detail.jpg');
+ await page.getByRole('link',{name:'Red',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'Red Shimmer Soirée Suit',exact:true})).toBeVisible();
+
  await page.getByRole('link',{name:'Shopping bag',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Your bag is empty'})).toBeVisible();
 });
