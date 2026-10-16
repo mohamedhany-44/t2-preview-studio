@@ -6,7 +6,7 @@ test('owner-supplied jacket has three photos, linked colors and correct bag tota
   await page.getByRole('button', { name: 'Switch to English' }).click();
   await expect(page.locator('.detail-price')).toContainText('950');
   await expect(page.locator('.detail-gallery .gallery-thumbs button')).toHaveCount(3);
-  await expect(page.locator('.color-option')).toHaveCount(2);
+  await expect(page.locator('.color-option')).toHaveCount(3);
   await expect(page.getByRole('link', { name: 'Black', exact: true })).toBeVisible();
   await expect(page.locator('.detail-copy')).toContainText('55–85 kg');
   await page.getByRole('button', { name: 'Close-up of the black leather texture, zipper and pocket', exact: true }).click();
@@ -35,6 +35,18 @@ test('owner-supplied jacket has three photos, linked colors and correct bag tota
   await expect(page.locator('.cart-line')).toHaveCount(2);
   await expect(page.locator('.cart-line').filter({ hasText: 'Olive green leather jacket' })).toContainText('Olive');
   await expect(page.locator('.summary-total')).toContainText('2,000');
+  await page.getByRole('link', { name: 'Olive green leather jacket', exact: true }).click();
+  await page.getByRole('link', { name: 'Brown', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Brown leather jacket', exact: true })).toBeVisible();
+  await expect(page.locator('.detail-gallery .product-photo img')).toHaveAttribute('src', '/images/products/brown-leather-jacket/front.jpg');
+  await page.getByRole('button', { name: 'Close-up of the brown leather texture, zipper and sleeve', exact: true }).click();
+  await expect(page.locator('.detail-gallery .product-photo img')).toHaveAttribute('src', '/images/products/brown-leather-jacket/detail.jpg');
+  await page.getByRole('button', { name: 'One size', exact: true }).click();
+  await page.getByRole('button', { name: 'Add to demo bag', exact: true }).click();
+  await page.getByRole('link', { name: 'View bag', exact: true }).click();
+  await expect(page.locator('.cart-line')).toHaveCount(3);
+  await expect(page.locator('.cart-line').filter({ hasText: 'Brown leather jacket' })).toContainText('Brown');
+  await expect(page.locator('.summary-total')).toContainText('2,950');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
@@ -45,7 +57,7 @@ test('independent preview loads the logo, filters products and switches language
   expect(response?.headers()['x-robots-tag']).toBe('noindex, nofollow');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-  await expect(page.locator('.product-card')).toHaveCount(14);
+  await expect(page.locator('.product-card')).toHaveCount(15);
   const logo = page.locator('.brand img');
   await expect(logo).toHaveAttribute('src', '/images/t2-logo.png');
   await expect(logo).toBeVisible();
@@ -53,12 +65,12 @@ test('independent preview loads the logo, filters products and switches language
   await page.getByRole('button', { name: 'Switch to English' }).click();
   await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
   await page.getByRole('button', { name: 'Jackets', exact: true }).click();
-  await expect(page.locator('.product-card')).toHaveCount(4);
+  await expect(page.locator('.product-card')).toHaveCount(5);
   await page.getByRole('button', { name: 'All pieces', exact: true }).click();
   await page.getByRole('textbox', { name: 'Search pieces' }).fill('no-such-product');
   await expect(page.getByRole('heading', { name: 'No matching pieces' })).toBeVisible();
   await page.getByRole('button', { name: 'Clear all', exact: true }).click();
-  await expect(page.locator('.product-card')).toHaveCount(14);
+  await expect(page.locator('.product-card')).toHaveCount(15);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });

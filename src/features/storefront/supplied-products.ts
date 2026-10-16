@@ -36,4 +36,21 @@ export const suppliedProducts: Product[] = [{
     { src: '/images/products/olive-leather-jacket/front.jpg', alt: { ar: 'الجاكيت الجلد الأخضر الزيتوني بقصّة أوفر سايز من الأمام', en: 'Front view of the oversized olive green leather jacket' } },
     { src: '/images/products/olive-leather-jacket/detail.jpg', alt: { ar: 'تفاصيل خامة الجلد الأخضر الزيتوني والسحّاب والجيب', en: 'Close-up of the olive green leather texture, zipper and pocket' } },
   ],
+}, {
+  id: 'brown-leather-jacket', colorGroup: 'oversized-leather-jacket',
+  name: { ar: 'جاكيت جلد بني', en: 'Brown leather jacket' },
+  category: 'jackets', price: 950, color: 'brown', availability: 'ready',
+  sizes: ['One size'],
+  description: {
+    ar: 'جاكيت جلد بني بقصّة أوفر سايز واسعة، لإطلالة كاجوال سهلة التنسيق.',
+    en: 'A brown leather jacket with an oversized fit for easy, casual styling.',
+  },
+  sizing: {
+    ar: 'مقاس واحد. نطاق الوزن التقريبي: ٥٥–٨٥ كجم، وفقًا لبيانات المتجر. الملاءمة تختلف حسب قياسات الجسم؛ قياسات القطعة غير متوفرة بعد.',
+    en: 'One size. Approximate weight guide: 55–85 kg, supplied by the store. Fit depends on body measurements; garment measurements are not available yet.',
+  },
+  images: [
+    { src: '/images/products/brown-leather-jacket/front.jpg', alt: { ar: 'الجاكيت الجلد البني بقصّة أوفر سايز من الأمام', en: 'Front view of the oversized brown leather jacket' } },
+    { src: '/images/products/brown-leather-jacket/detail.jpg', alt: { ar: 'تفاصيل خامة الجلد البني والسحّاب والكم', en: 'Close-up of the brown leather texture, zipper and sleeve' } },
+  ],
 }];
