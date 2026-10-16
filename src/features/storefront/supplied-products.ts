@@ -69,6 +69,7 @@ export const suppliedProducts: Product[] = [{
   images: [
     { src: '/images/products/black-treko-cardigan/front.jpg', alt: { ar: 'كارديجان التريكو الأسود كاملًا بحواف فاتحة وأزرار بلون ذهبي', en: 'Full view of the black Treko cardigan with light trim and gold-tone buttons' } },
     { src: '/images/products/black-treko-cardigan/detail.jpg', alt: { ar: 'تفاصيل خامة وأزرار وجيوب كارديجان التريكو الأسود', en: 'Close-up of the black Treko cardigan fabric, buttons and pockets' } },
+    { src: '/images/products/black-treko-cardigan/both-colors.jpg', alt: { ar: 'كارديجان التريكو باللونين الأبيض والأسود', en: 'The Treko cardigan shown in white and black' } },
   ],
 }, {
   id: 'white-treko-cardigan', colorGroup: 'treko-cardigan',
