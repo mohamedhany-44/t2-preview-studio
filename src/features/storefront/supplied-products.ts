@@ -122,4 +122,21 @@ export const suppliedProducts: Product[] = [{
     { src: '/images/products/brown-beige-gabardine-jacket/brown-side.jpg', alt: { ar: 'الوجه البني لجاكيت الجبردين الدابل فيس بتفاصيل بيج', en: 'Brown side of the reversible gabardine jacket with beige details' } },
     { src: '/images/products/brown-beige-gabardine-jacket/beige-side.jpg', alt: { ar: 'الوجه البيج لجاكيت الجبردين الدابل فيس بتفاصيل بنية', en: 'Beige side of the reversible gabardine jacket with brown details' } },
   ],
+}, {
+  id: 'navy-beige-gabardine-jacket', colorGroup: 'double-face-gabardine-jacket',
+  name: { ar: 'جاكيت جبردين دابل فيس كحلي وبيج', en: 'Navy + beige double face gabardine jacket' },
+  category: 'jackets', price: 925, color: 'navy-beige', availability: 'ready',
+  sizes: ['One size'], fit: { ar: 'قصّة أوفر سايز', en: 'oversized fit' },
+  description: {
+    ar: 'جاكيت جبردين دابل فيس بقصّة أوفر سايز واسعة، يمكن ارتداؤه على الوجه الكحلي أو البيج. جاكيت واحد بإطلالتين.',
+    en: 'An oversized, reversible gabardine jacket with a navy side and a beige side. One jacket, two looks.',
+  },
+  sizing: {
+    ar: 'مقاس واحد بقصّة أوفر سايز. قياسات القطعة غير متوفرة بعد.',
+    en: 'One size with an oversized fit. Garment measurements are not available yet.',
+  },
+  images: [
+    { src: '/images/products/navy-beige-gabardine-jacket/navy-side.jpg', alt: { ar: 'الوجه الكحلي لجاكيت الجبردين الدابل فيس بتفاصيل بيج', en: 'Navy side of the reversible gabardine jacket with beige details' } },
+    { src: '/images/products/navy-beige-gabardine-jacket/beige-side.jpg', alt: { ar: 'الوجه البيج لجاكيت الجبردين الدابل فيس بتفاصيل كحلية', en: 'Beige side of the reversible gabardine jacket with navy details' } },
+  ],
 }];
