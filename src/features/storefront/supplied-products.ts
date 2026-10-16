@@ -202,4 +202,15 @@ export const suppliedProducts: Product[] = [{
  {src: '/images/products/jeans-jacket/alternate.jpg', alt: {ar: 'إطلالة أخرى لجاكيت الجينز', en: 'Alternate view of the jeans jacket'}},
  {src: '/images/products/jeans-jacket/detail.jpg', alt: {ar: 'تفاصيل قصّة وقماش جاكيت الجينز', en: 'Jeans jacket fit and fabric details'}},
  ],
+}, {
+ id: 'red-shimmer-soiree-suit', colorGroup: 'shimmer-soiree-suit',
+ name: {ar: 'بدلة سواريه شيمر حمراء', en: 'Red Shimmer Soirée Suit'},
+ category: 'suits', price: 900, color: 'red', availability: 'out-of-stock',
+ sizes: ['One size'], fit: {ar: 'قصّة عادية', en: 'regular fit'},
+ description: {ar: 'بدلة سواريه حمراء من خامة الشيمر بقصّة عادية.', en: 'A red Shimmer Soirée Suit in shimmer fabric with a regular fit.'},
+ sizing: {ar: 'مقاس واحد. قياسات القطعة غير متوفرة بعد.', en: 'One size. Garment measurements are not available yet.'},
+ images: [
+ {src: '/images/products/red-shimmer-soiree-suit/front.jpg', alt: {ar: 'بدلة السواريه الشيمر الحمراء من الأمام', en: 'Front view of the red Shimmer Soirée Suit'}},
+ {src: '/images/products/red-shimmer-soiree-suit/detail.jpg', alt: {ar: 'تفاصيل خامة وقصّة بدلة السواريه الشيمر الحمراء', en: 'Red Shimmer Soirée Suit fabric and fit details'}},
+ ],
 }];
