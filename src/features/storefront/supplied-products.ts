@@ -224,4 +224,16 @@ export const suppliedProducts: Product[] = [{
  {src: '/images/products/grey-shimmer-soiree-suit/front.jpg', alt: {ar: 'بدلة السواريه الشيمر الرمادية من الأمام', en: 'Front view of the grey Shimmer Soirée Suit'}},
  {src: '/images/products/grey-shimmer-soiree-suit/detail.jpg', alt: {ar: 'تفاصيل خامة وقصّة بدلة السواريه الشيمر الرمادية', en: 'Grey Shimmer Soirée Suit fabric and fit details'}},
  ],
+}, {
+ id: 'white-shimmer-soiree-suit', colorGroup: 'shimmer-soiree-suit',
+ name: {ar: 'بدلة سواريه شيمر بيضاء', en: 'White Shimmer Soirée Suit'},
+ category: 'suits', price: 900, color: 'white', availability: 'out-of-stock',
+ sizes: ['One size'], fit: {ar: 'قصّة عادية', en: 'regular fit'},
+ description: {ar: 'بدلة سواريه بيضاء من خامة الشيمر بقصّة عادية.', en: 'A white Shimmer Soirée Suit in shimmer fabric with a regular fit.'},
+ sizing: {ar: 'مقاس واحد. قياسات القطعة غير متوفرة بعد.', en: 'One size. Garment measurements are not available yet.'},
+ images: [
+ {src: '/images/products/white-shimmer-soiree-suit/front.jpg', alt: {ar: 'بدلة السواريه الشيمر البيضاء من الأمام', en: 'Front view of the white Shimmer Soirée Suit'}},
+ {src: '/images/products/white-shimmer-soiree-suit/alternate.jpg', alt: {ar: 'إطلالة أخرى لبدلة السواريه الشيمر البيضاء', en: 'Alternate view of the white Shimmer Soirée Suit'}},
+ {src: '/images/products/white-shimmer-soiree-suit/detail.jpg', alt: {ar: 'تفاصيل خامة وقصّة بدلة السواريه الشيمر البيضاء', en: 'White Shimmer Soirée Suit fabric and fit details'}},
+ ],
 }];
