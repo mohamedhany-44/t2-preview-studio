@@ -54,7 +54,7 @@ export const suppliedProducts: Product[] = [{
     { src: '/images/products/brown-leather-jacket/detail.jpg', alt: { ar: 'تفاصيل خامة الجلد البني والسحّاب والكم', en: 'Close-up of the brown leather texture, zipper and sleeve' } },
   ],
 }, {
-  id: 'black-treko-cardigan',
+  id: 'black-treko-cardigan', colorGroup: 'treko-cardigan',
   name: { ar: 'كارديجان تريكو أسود', en: 'Black Treko cardigan' },
   category: 'cardigans', price: 675, color: 'black', availability: 'ready',
   sizes: ['One size'], fit: { ar: 'قصّة عادية', en: 'regular fit' },
@@ -69,5 +69,23 @@ export const suppliedProducts: Product[] = [{
   images: [
     { src: '/images/products/black-treko-cardigan/front.jpg', alt: { ar: 'كارديجان التريكو الأسود كاملًا بحواف فاتحة وأزرار بلون ذهبي', en: 'Full view of the black Treko cardigan with light trim and gold-tone buttons' } },
     { src: '/images/products/black-treko-cardigan/detail.jpg', alt: { ar: 'تفاصيل خامة وأزرار وجيوب كارديجان التريكو الأسود', en: 'Close-up of the black Treko cardigan fabric, buttons and pockets' } },
+  ],
+}, {
+  id: 'white-treko-cardigan', colorGroup: 'treko-cardigan',
+  name: { ar: 'كارديجان تريكو أبيض', en: 'White Treko cardigan' },
+  category: 'cardigans', price: 675, color: 'white', availability: 'ready',
+  sizes: ['One size'], fit: { ar: 'قصّة عادية', en: 'regular fit' },
+  description: {
+    ar: 'كارديجان تريكو أبيض بقصّة عادية من خامة ليكرا ريب (عجينة)، بحواف سوداء متباينة وأزرار بلون ذهبي وجيبين أماميين.',
+    en: 'A white Treko cardigan in ribbed Lycra (عجينة) fabric with a regular fit, contrasting black trim, gold-tone buttons and two front pockets.',
+  },
+  sizing: {
+    ar: 'مقاس واحد. نطاق الوزن التقريبي: ٥٠–٨٥ كجم، وفقًا لبيانات المتجر. الملاءمة تختلف حسب قياسات الجسم؛ قياسات القطعة غير متوفرة بعد.',
+    en: 'One size. Approximate weight guide: 50–85 kg, supplied by the store. Fit depends on body measurements; garment measurements are not available yet.',
+  },
+  images: [
+    { src: '/images/products/white-treko-cardigan/front.jpg', alt: { ar: 'كارديجان التريكو الأبيض كاملًا بحواف سوداء وأزرار بلون ذهبي', en: 'Full view of the white Treko cardigan with black trim and gold-tone buttons' } },
+    { src: '/images/products/white-treko-cardigan/detail.jpg', alt: { ar: 'تفاصيل خامة وأزرار وجيوب كارديجان التريكو الأبيض', en: 'Close-up of the white Treko cardigan fabric, buttons and pockets' } },
+    { src: '/images/products/white-treko-cardigan/both-colors.jpg', alt: { ar: 'كارديجان التريكو باللونين الأبيض والأسود', en: 'The Treko cardigan shown in white and black' } },
   ],
 }];
