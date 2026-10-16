@@ -190,4 +190,16 @@ export const suppliedProducts: Product[] = [{
  {src: '/images/products/mint-white-soiree-suit/portrait.jpg', alt: {ar: 'الجزء العلوي من بدلة السواريه بالمنت والأبيض', en: 'Upper view of the mint and white Soiree suit'}},
  {src: '/images/products/mint-white-soiree-suit/detail.jpg', alt: {ar: 'تفاصيل قصّة بدلة السواريه بالمنت والأبيض', en: 'Mint + white Soiree suit fit details'}},
  ],
+}, {
+ id: 'jeans-jacket',
+ name: {ar: 'جاكيت جينز', en: 'Jeans jacket'},
+ category: 'jackets', price: 750, color: 'denim', availability: 'out-of-stock',
+ sizes: ['One size'], fit: {ar: 'قصّة عادية', en: 'regular fit'},
+ description: {ar: 'جاكيت من خامة الجينز باللون الجينز وقصّة عادية.', en: 'A denim jacket in a jeans-blue color with a regular fit.'},
+ sizing: {ar: 'مقاس واحد. قياسات القطعة غير متوفرة بعد.', en: 'One size. Garment measurements are not available yet.'},
+ images: [
+ {src: '/images/products/jeans-jacket/front.jpg', alt: {ar: 'جاكيت الجينز من الأمام', en: 'Front view of the jeans jacket'}},
+ {src: '/images/products/jeans-jacket/alternate.jpg', alt: {ar: 'إطلالة أخرى لجاكيت الجينز', en: 'Alternate view of the jeans jacket'}},
+ {src: '/images/products/jeans-jacket/detail.jpg', alt: {ar: 'تفاصيل قصّة وقماش جاكيت الجينز', en: 'Jeans jacket fit and fabric details'}},
+ ],
 }];
