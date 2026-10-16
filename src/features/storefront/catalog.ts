@@ -4,7 +4,7 @@ export type Localized = {ar: string; en: string};
 export const categories: {id: string; name: Localized}[] = [
 {id:'all',name:{ar:'كل القطع',en:'All pieces'}},{id:'jackets',name:{ar:'جاكيتات',en:'Jackets'}},{id:'pants',name:{ar:'بناطيل',en:'Pants'}},{id:'skirts',name:{ar:'جيبات',en:'Skirts'}},{id:'cardigans',name:{ar:'كارديجان',en:'Cardigans'}},{id:'pullovers',name:{ar:'بلوفرات',en:'Pullovers'}},{id:'dresses',name:{ar:'فساتين',en:'Dresses'}},{id:'tops',name:{ar:'توبات',en:'Tops'}},{id:'blouses',name:{ar:'بلوزات',en:'Blouses'}}];
 export const colors = [{id:'brown',name:{ar:'بني',en:'Brown'}},{id:'black',name:{ar:'أسود',en:'Black'}},{id:'ivory',name:{ar:'عاجي',en:'Ivory'}},{id:'olive',name:{ar:'زيتوني',en:'Olive'}},{id:'charcoal',name:{ar:'فحمي',en:'Charcoal'}},{id:'sand',name:{ar:'رملي',en:'Sand'}}];
-export type Product = {id:string;name:Localized;category:string;price:number;color:string;availability:'ready'|'preorder';sizes:string[];colorGroup?:string;images?:{src:string;alt:Localized}[];description?:Localized;sizing?:Localized};
+export type Product = {id:string;name:Localized;category:string;price:number;color:string;availability:'ready'|'preorder';sizes:string[];fit?:Localized;colorGroup?:string;images?:{src:string;alt:Localized}[];description?:Localized;sizing?:Localized};
 // REVIEW FIXTURES ONLY. Replace the adapter, never migrate these into real Shopify products.
 export const demoCatalog: Product[] = [
 ['relaxed-jacket','جاكيت بقصّة مريحة','Relaxed jacket','jackets',890,'sand'],
