@@ -2,7 +2,7 @@ import {Link} from '@tanstack/react-router';
 import {useState,type ReactNode} from 'react';
 import {ShoppingBag,Menu,X,Instagram,Truck,PackageCheck,Info,ArrowUpRight} from 'lucide-react';
 import {Button} from '@/components/ui/button';
-import logo from '@/assets/t2-logo.png.asset.json';
+const logo = { url: '/images/t2-logo.png' };
 import {useStore} from './store';
 export function StoreShell({children}:{children:ReactNode}){
  const {lang,setLang,t,cart}=useStore();const [menu,setMenu]=useState(false);const count=cart.reduce((s,x)=>s+x.quantity,0);

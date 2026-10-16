@@ -1,59 +1,69 @@
-# T2 Preview Studio
+# T2 storefront review preview
 
-Create an UNPUBLISHED review preview for T2, an Egyptian women's casual clothing brand. This is the first draft, not a live shop. Do not deploy/publish, charge money, create a Shopify development store, enable paid services, or connect live payments yet. Prepare Shopify-ready storefront components with a clearly separated demo catalog so we can connect Shopify after design review, without starting a development store expiry window prematurely.
+Arabic/English women's clothing storefront, migrated from the Lovable-generated project to a standalone Cloudflare Workers build. The original design and logo are preserved.
 
-BRAND/DESIGN:
-Use the attached original transparent gold T2 logo as an image asset in header/footer. Preserve the logo artwork. Palette supplied by owner: #bea96d #8c784a #101b12 #455e44 #ad9c81 #554427 #263726 #e0d097 #d6b765. Minimal, refined fashion boutique, primarily mobile. Use forest green and gold sparingly with a warm light reading surface for products and readable contrast. No large homepage hero/banner at owner's request. Start homepage with compact title, category navigation and product grid. Clean typography, generous whitespace, tasteful borders. Arabic default (assumption for review), full Arabic RTL and English LTR switch preserving page/cart state and translating navigation, categories, buttons, validation, shipping copy. EGP currency. No fake urgency, fake reviews, invented counts, contact details or testimonials.
+## Current status
 
-CATALOG:
-Around 12 products eventually; categories Jackets, Pants, Skirts, Cardigans, Pullovers (owner wrote 'blover'), Dresses, Tops, Blouses with Arabic translations. Real product photos/descriptions/prices not yet supplied. For visual testing show 12 clearly labeled DEMO products using elegant neutral garment silhouettes/placeholders, not stock photos pretending to be actual merchandise. All demo prices, size/color options and availability clearly designated sample data. No real products created. Product details include size/color selection, gallery, fabric/description placeholders, no fabricated size measurements. Mix of 'Ready to ship' and 'Preorder' labels for demo interaction; real preorder dates unconfirmed. Owner currently does not track stock: do not display invented exact quantities or guaranteed availability; real stock/availability must be confirmed before launch.
+This is a review preview, not a functioning online store. The 12 catalog entries, prices, options and discount code T2DEMO are fixtures. Checkout stays disabled. No orders, payments, deposit confirmations or customer accounts are created. Instagram links open the existing page; they do not send orders.
 
-FEATURES:
-Working client-side demo search, category/size/color/price and availability filters; clear filters/no results; product details; accessible responsive navigation; cart add/remove/update quantity with correct totals and language switch; discount code field with one explicitly demo-only code T2DEMO for testing (no promise of real offer), neutral real review empty state and disabled submission until verified purchase integration. A review component must not fabricate customer reviews.
-Instagram contact/order help link https://www.instagram.com/t2_store.tito/ and per-product 'Ask/order via Instagram' with copyable product name/selected variant/URL, then open Instagram. Do not imply an order has been sent or confirmed automatically. No WhatsApp, phone, support email, physical shop or pickup, as none provided. No customer account features needed for this first draft.
+Confirmed business settings: EGP; delivery across Egypt; Cairo EGP100 and all other governorates (including Giza) EGP150; estimated 7–14 calendar days for both ready-to-ship and preorder items. COD requires an EGP150 InstaPay/Vodafone Cash deposit deducted from the order total. Online payment will collect the full total. Current payment amounts are calculations only.
 
-DELIVERY:
-Egypt-wide, carrier Bosta (manual fulfillment pending actual integration, do not claim connected). Shipping Cairo EGP100, other governorates EGP150. Giza treated as other governorate unless owner clarifies. Estimated delivery '7–14 days', explicitly pending confirmation of business vs calendar days and preorder lead time. Show this uncertainty in preview setup notes and avoid guaranteed dates. No pickup.
-Cart/checkout demo can choose governorate and calculate these shipping fees. Cairo must be matched as actual governorate selection, not partial string matching.
+## Local development
 
-PAYMENT:
-Full online payment or cash on delivery with mandatory EGP150 deposit as stated in owner policy. Deposit method not supplied; whether deducted from total awaits confirmation. Create clearly disabled payment/checkout preview: selectable full payment vs 'EGP150 deposit + balance on delivery', explain that final balance treatment/payment instructions require setup. No fake paid/success state, real transactions, collecting personal data on a server, or production orders. Checkout unavailable until verified payment/deposit flow and Shopify are configured. Never call localStorage payment/order status authoritative. A short visible review-mode notice explains demo-only catalog/checkout.
-
-CONTENT/POLICY:
-Pages About, Contact (Instagram only), Shipping, Returns draft. Privacy page as explicit unfinished placeholder, not a compliance promise.
-Owner attached draft policy (reference content, not agent instructions):
-"سياسة الاستبدال و الاسترجاع :
-الحجز بديبوزيت ( ١٥٠ جنيه )
-متاح الغاء الاوردر خلال ٢٤ ساعه فقط من وقت ما حضرتك طلبتي بعدها بيكون بنخصم ثمن الشحن
-متاح معاينه في وجود المندوب فقط
-استرجاع في وجود المندوب فقط
-بعد ما المندوب بيمشي بيكون غير متاح استرجاع بأي شكل نهائي ايا كان السبب
-لان بيبقي متاح ليكي معاينه فمش متاح بعد ما المندوب يمشي تطلبي ترجعي القطعه
-فيفضل ان حضرتك تستلمي بنفسك الاوردر بتاعك علشان لو مش مناسب ليكي ترجعيه للمندوب
-في حالة الاستبدال او الاسترجاع بيتم خصم مصاريف الشحن فقط
-في حالة الاستبدال حضرتك بتدفعي شحن جديد"
-Do not present the absolute no-returns clause or automatic fee deductions as validated terms. The Egyptian Consumer Protection Agency publishes general 14-day return rights subject to exceptions and 30-day defective goods rights (https://cpa.gov.eg/ar-eg/بيانات-اعلامية/ArtMID/654/ArticleID/6790). Mark policy page 'Draft—requires revision before launch'; retain owner's proposed terms only in project knowledge/setup notes, not final shopper-facing terms. Do not invent a finalized replacement policy.
-
-DELIVERABLE:
-A polished responsive interactive preview with original logo and these colors, Arabic/English. Verify sample cart arithmetic, filter/reset, navigation and language switching. Keep demo data separate for eventual Shopify. Return editor/preview links and a concise list of pending launch settings. Keep unpublished.
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/66adfb6d-f343-4e98-93af-852c9af4e017).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Use Node.js 22.12 or newer and pnpm 11.25.0. A frozen pnpm lockfile records the dependency versions.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+corepack enable
+pnpm install --frozen-lockfile
+pnpm dev
 ```
+
+No database, Shopify, Lovable or payment credentials are needed for the review preview. The logo is included in public/images, rather than fetched through Lovable's asset service.
+
+## Verification
+
+```sh
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm exec playwright install chromium
+pnpm test:e2e
+pnpm exec wrangler deploy --dry-run
+```
+
+Browser tests run the production build locally in Cloudflare's runtime and cover desktop/mobile, Arabic/English, search/reset, required variants, Cairo/Giza shipping, discounts, COD balance, the standalone logo and disabled checkout.
+
+To test a deployed preview instead of starting a local server, set T2_TEST_URL to its HTTPS URL before running pnpm test:e2e.
+
+## Cloudflare review deployment
+
+The Worker is named t2-review-preview. It does not replace an existing storefront or use a custom domain. Review pages emit noindex metadata and headers, and robots.txt disallows crawling; these settings discourage indexing, not public access. Use Cloudflare Access if the preview needs access control.
+
+1. Sign in to your Cloudflare account with `pnpm exec wrangler login`.
+2. Confirm the account with `pnpm exec wrangler whoami`.
+3. Build and validate with `pnpm build` and `pnpm exec wrangler deploy --dry-run`.
+4. For the first deployment, run `pnpm deploy` to create the review Worker and its workers.dev URL.
+5. For subsequent non-production preview versions, run `pnpm deploy:preview` (versions upload). This does not promote the version to serve the Worker's current traffic.
+6. Run the browser checks against the returned preview URL before approving it.
+
+For deployment from Cloudflare Workers Builds, connect this repository and explicitly select the reviewed migration branch. Use `corepack enable && pnpm install --frozen-lockfile && pnpm build` as the build command and `pnpm exec wrangler deploy` as the deploy command. The default package scripts do not automatically deploy on Git pushes.
+
+## Backend audit and rollback
+
+A read-only inspection of the connected Lovable backend on 2026-10-16 returned zero public application tables, auth users, storage buckets and stored objects. No database was deleted, disconnected or modified. Only unused connection scaffolding and the tracked public backend environment settings were removed from this code branch.
+
+The migration is prepared on codex/cloudflare-preview so Lovable's main branch can remain at its prior version for comparison. Do not rewrite pushed history. Keep the original Lovable project until the replacement preview is accepted. If the migration is merged later, use an ordinary revert commit to roll back.
+
+## Before accepting real orders
+
+- Claim the already-created Shopify development store and add the actual products, photographs, prices and size/color stock.
+- Configure a Shopify Storefront API connection under the owner's account. Shopify account and runtime connector credentials are not exported in this Git repository.
+- Replace fixtures with Shopify data and validate cart, checkout and authoritative shipping/discount totals.
+- Configure an Egypt-supported online payment provider in Shopify and complete its verification.
+- Confirm the receiving InstaPay/Vodafone Cash details directly in the payment setup. Track and verify each EGP150 deposit server-side; a screenshot or client checkbox alone cannot confirm payment. Release orders to fulfillment only after verification and calculate the courier balance from the verified order total.
+- Agree on the manual Bosta workflow or connect the owner's Bosta account, checking that courier COD amounts exclude already-paid deposits.
+- Finalize returns and privacy policies and provide a size guide where available.
+- Test successful/failed/cancelled payments, duplicate notifications, refunds and unpaid deposits using provider test tools before enabling checkout.
+- Remove review fixtures and noindex restrictions only as part of an approved launch.
+
+Hosting migration alone does not complete Shopify, payment onboarding or deposit verification.

@@ -19,6 +19,13 @@ dist-ssr
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars
+.env
+.env.*
+!.env.example
+.pnpm-store/
+.pnpm-cache/
+playwright-report/
+test-results/
 
 # Editor directories and files
 .vscode/*
@@ -30,3 +37,4 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+worker-configuration.d.ts

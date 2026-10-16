@@ -1,0 +1,63 @@
+import { expect, test } from '@playwright/test';
+
+test('independent preview loads the logo, filters products and switches languages', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  const response = await page.goto('/');
+  expect(response?.headers()['x-robots-tag']).toBe('noindex, nofollow');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(page.locator('.product-card')).toHaveCount(12);
+  const logo = page.locator('.brand img');
+  await expect(logo).toHaveAttribute('src', '/images/t2-logo.png');
+  await expect(logo).toBeVisible();
+  expect(await logo.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+  await page.getByRole('button', { name: 'Switch to English' }).click();
+  await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+  await page.getByRole('button', { name: 'Jackets', exact: true }).click();
+  await expect(page.locator('.product-card')).toHaveCount(2);
+  await page.getByRole('button', { name: 'All pieces', exact: true }).click();
+  await page.getByRole('textbox', { name: 'Search pieces' }).fill('no-such-product');
+  await expect(page.getByRole('heading', { name: 'No matching pieces' })).toBeVisible();
+  await page.getByRole('button', { name: 'Clear all', exact: true }).click();
+  await expect(page.locator('.product-card')).toHaveCount(12);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test('cart preserves variants and totals across languages with checkout disabled', async ({ page }) => {
+  await page.goto('/product/relaxed-jacket');
+  await page.getByRole('button', { name: 'Switch to English' }).click();
+  await page.getByRole('button', { name: 'Add to demo bag', exact: true }).click();
+  await expect(page.getByRole('alert')).toHaveText('Please select a size first.');
+  await page.getByRole('button', { name: 'M', exact: true }).click();
+  await page.getByRole('button', { name: 'Add to demo bag', exact: true }).click();
+  await page.getByRole('link', { name: 'View bag', exact: true }).click();
+  await page.getByRole('button', { name: 'Increase quantity' }).click();
+  await page.getByLabel('Delivery governorate', { exact: true }).selectOption('cairo');
+  await page.getByLabel('Demo discount code', { exact: true }).fill('T2DEMO');
+  await page.getByRole('button', { name: 'Apply', exact: true }).click();
+  await expect(page.locator('.summary-total')).toContainText('1,702');
+  await page.getByLabel('Delivery governorate', { exact: true }).selectOption('giza');
+  await expect(page.locator('.summary-total')).toContainText('1,752');
+  await page.locator('input[name="payment"]').nth(1).check();
+  await expect(page.locator('.summary')).toContainText('1,602');
+  await expect(page.locator('.summary')).toContainText('InstaPay');
+  await expect(page.locator('.summary')).toContainText('Vodafone Cash');
+  await expect(page.getByRole('button', { name: 'Checkout unavailable in preview' })).toBeDisabled();
+  await page.getByRole('button', { name: 'التبديل للعربية' }).click();
+  await expect(page.locator('.quantity-control span')).toHaveText('2');
+  await expect(page.getByLabel('محافظة التوصيل', { exact: true })).toHaveValue('giza');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.getByRole('button', { name: 'إزالة القطعة' }).click();
+  await expect(page.getByRole('heading', { name: 'السلة لسه فاضية' })).toBeVisible();
+});
+
+test('information pages load directly with no backend configuration', async ({ page }) => {
+  for (const path of ['/about', '/contact', '/shipping', '/returns', '/privacy', '/setup']) {
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(200);
+    await expect(page.locator('h1')).toHaveCount(1);
+  }
+});
