@@ -89,7 +89,7 @@ export const suppliedProducts: Product[] = [{
     { src: '/images/products/white-treko-cardigan/both-colors.jpg', alt: { ar: 'كارديجان التريكو باللونين الأبيض والأسود', en: 'The Treko cardigan shown in white and black' } },
   ],
 }, {
-  id: 'double-face-gabardine-jacket',
+  id: 'double-face-gabardine-jacket', colorGroup: 'double-face-gabardine-jacket',
   name: { ar: 'جاكيت جبردين دابل فيس', en: 'Double face gabardine jacket' },
   category: 'jackets', price: 925, color: 'olive-beige', availability: 'ready',
   sizes: ['One size'], fit: { ar: 'قصّة أوفر سايز', en: 'oversized fit' },
@@ -104,5 +104,22 @@ export const suppliedProducts: Product[] = [{
   images: [
     { src: '/images/products/double-face-gabardine-jacket/olive-side.jpg', alt: { ar: 'الوجه الزيتوني لجاكيت الجبردين الدابل فيس بتفاصيل بيج', en: 'Olive side of the reversible gabardine jacket with beige details' } },
     { src: '/images/products/double-face-gabardine-jacket/beige-side.jpg', alt: { ar: 'الوجه البيج لجاكيت الجبردين الدابل فيس بتفاصيل زيتونية', en: 'Beige side of the reversible gabardine jacket with olive details' } },
+  ],
+}, {
+  id: 'brown-beige-gabardine-jacket', colorGroup: 'double-face-gabardine-jacket',
+  name: { ar: 'جاكيت جبردين دابل فيس بني وبيج', en: 'Brown + beige double face gabardine jacket' },
+  category: 'jackets', price: 925, color: 'brown-beige', availability: 'ready',
+  sizes: ['One size'], fit: { ar: 'قصّة أوفر سايز', en: 'oversized fit' },
+  description: {
+    ar: 'جاكيت جبردين دابل فيس بقصّة أوفر سايز واسعة، يمكن ارتداؤه على الوجه البني أو البيج. جاكيت واحد بإطلالتين.',
+    en: 'An oversized, reversible gabardine jacket with a brown side and a beige side. One jacket, two looks.',
+  },
+  sizing: {
+    ar: 'مقاس واحد بقصّة أوفر سايز. قياسات القطعة غير متوفرة بعد.',
+    en: 'One size with an oversized fit. Garment measurements are not available yet.',
+  },
+  images: [
+    { src: '/images/products/brown-beige-gabardine-jacket/brown-side.jpg', alt: { ar: 'الوجه البني لجاكيت الجبردين الدابل فيس بتفاصيل بيج', en: 'Brown side of the reversible gabardine jacket with beige details' } },
+    { src: '/images/products/brown-beige-gabardine-jacket/beige-side.jpg', alt: { ar: 'الوجه البيج لجاكيت الجبردين الدابل فيس بتفاصيل بنية', en: 'Beige side of the reversible gabardine jacket with brown details' } },
   ],
 }];

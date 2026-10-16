@@ -57,7 +57,7 @@ test('independent preview loads the logo, filters products and switches language
   expect(response?.headers()['x-robots-tag']).toBe('noindex, nofollow');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-  await expect(page.locator('.product-card')).toHaveCount(18);
+  await expect(page.locator('.product-card')).toHaveCount(19);
   const logo = page.locator('.brand img');
   await expect(logo).toHaveAttribute('src', '/images/t2-logo.png');
   await expect(logo).toBeVisible();
@@ -65,12 +65,12 @@ test('independent preview loads the logo, filters products and switches language
   await page.getByRole('button', { name: 'Switch to English' }).click();
   await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
   await page.getByRole('button', { name: 'Jackets', exact: true }).click();
-  await expect(page.locator('.product-card')).toHaveCount(6);
+  await expect(page.locator('.product-card')).toHaveCount(7);
   await page.getByRole('button', { name: 'All pieces', exact: true }).click();
   await page.getByRole('textbox', { name: 'Search pieces' }).fill('no-such-product');
   await expect(page.getByRole('heading', { name: 'No matching pieces' })).toBeVisible();
   await page.getByRole('button', { name: 'Clear all', exact: true }).click();
-  await expect(page.locator('.product-card')).toHaveCount(18);
+  await expect(page.locator('.product-card')).toHaveCount(19);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });
