@@ -166,4 +166,16 @@ export const suppliedProducts: Product[] = [{
  {src: '/images/products/black-soiree-suit/detail.jpg', alt: {ar: 'تفاصيل قصّة بدلة السواريه السوداء', en: 'Black Soiree suit fit details'}},
  {src: '/images/products/black-soiree-suit/fabric.jpg', alt: {ar: 'تفاصيل خامة بدلة السواريه السوداء', en: 'Close-up of the black Soiree suit fabric'}},
  ],
+}, {
+ id: 'white-soiree-suit', colorGroup: 'soiree-suit',
+ name: {ar: 'بدلة سواريه بيضاء', en: 'White Soiree suit'},
+ category: 'suits', price: 900, color: 'white', availability: 'out-of-stock',
+ sizes: ['One size'], fit: {ar: 'قصّة عادية', en: 'regular fit'},
+ description: {ar: 'بدلة سواريه باللون الأبيض من خامة الكرينكل بقصّة عادية.', en: 'A white Soiree suit in crinkle fabric with a regular fit.'},
+ sizing: {ar: 'مقاس واحد. قياسات القطعة غير متوفرة بعد.', en: 'One size. Garment measurements are not available yet.'},
+ images: [
+ {src: '/images/products/white-soiree-suit/front.jpg', alt: {ar: 'بدلة السواريه البيضاء بإطلالة كاملة', en: 'Full-length view of the white Soiree suit'}},
+ {src: '/images/products/white-soiree-suit/portrait.jpg', alt: {ar: 'الجزء العلوي من بدلة السواريه البيضاء', en: 'Upper view of the white Soiree suit'}},
+ {src: '/images/products/white-soiree-suit/detail.jpg', alt: {ar: 'تفاصيل قصّة بدلة السواريه البيضاء', en: 'White Soiree suit fit details'}},
+ ],
 }];
