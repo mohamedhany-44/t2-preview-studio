@@ -33,3 +33,5 @@
 .site-header button:hover,.site-header .cart-icon:hover{color:#fff;background:rgb(245 230 200 / .1);}
 .header-links a:hover,.mobile-drawer a:hover{color:#fff;}
 .site-header :is(a,button):focus-visible,.mobile-drawer a:focus-visible{outline-color:var(--header-foreground);}
+
+.swatch-burgundy{background:#800020}.stock-status{color:var(--foreground);font-size:.8rem;font-weight:600;margin-block:.5rem}

@@ -59,7 +59,7 @@ test('independent preview loads the logo, searches real products and switches la
   expect(response?.headers()['x-robots-tag']).toBe('noindex, nofollow');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-  await expect(page.locator('.product-card')).toHaveCount(8);
+  await expect(page.locator('.product-card')).toHaveCount(9);
   const logo = page.locator('.brand img');
   await expect(logo).toHaveAttribute('src', '/images/t2-logo.png');
   await expect(logo).toBeVisible();
@@ -70,7 +70,7 @@ test('independent preview loads the logo, searches real products and switches la
   await page.getByRole('textbox', { name: 'Search pieces' }).fill('no-such-product');
   await expect(page.getByRole('heading', { name: 'No matching pieces' })).toBeVisible();
   await page.getByRole('button', { name: 'Clear search', exact: true }).click();
-  await expect(page.locator('.product-card')).toHaveCount(8);
+  await expect(page.locator('.product-card')).toHaveCount(9);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });
@@ -109,4 +109,21 @@ test('information pages load directly with no backend configuration', async ({ p
     expect(response?.status()).toBe(200);
     await expect(page.locator('h1')).toHaveCount(1);
   }
+});
+
+
+test('sold-out Soiree suit stays visible with four photos and cannot be added', async ({ page }) => {
+ await page.goto('/');
+ await expect(page.locator('.product-card').filter({hasText:'بدلة سواريه نبيتي'})).toContainText('نفدت الكمية');
+ await page.goto('/product/burgundy-soiree-suit');
+ await expect(page.getByRole('status')).toHaveText('نفدت الكمية');
+ await page.getByRole('button', {name:'Switch to English'}).click();
+ await expect(page.locator('.detail-price')).toContainText('900');
+ await expect(page.locator('.gallery-thumbs button')).toHaveCount(4);
+ await page.getByRole('button',{name:'One size',exact:true}).click();
+ await expect(page.getByRole('button',{name:'Out of stock',exact:true})).toBeDisabled();
+ await page.getByRole('button',{name:'Close-up of the burgundy Soiree suit fabric',exact:true}).click();
+ await expect(page.locator('.product-photo img')).toHaveAttribute('src','/images/products/burgundy-soiree-suit/fabric.jpg');
+ await page.getByRole('link',{name:'Shopping bag',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'Your bag is empty'})).toBeVisible();
 });
