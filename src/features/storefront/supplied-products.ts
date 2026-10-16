@@ -141,7 +141,7 @@ export const suppliedProducts: Product[] = [{
     { src: '/images/products/navy-beige-gabardine-jacket/beige-side.jpg', alt: { ar: 'الوجه البيج لجاكيت الجبردين الدابل فيس بتفاصيل كحلية', en: 'Beige side of the reversible gabardine jacket with navy details' } },
   ],
 }, {
- id: 'burgundy-soiree-suit',
+ id: 'burgundy-soiree-suit', colorGroup: 'soiree-suit',
  name: {ar: 'بدلة سواريه نبيتي', en: 'Burgundy Soiree suit'},
  category: 'suits', price: 900, color: 'burgundy', availability: 'out-of-stock',
  sizes: ['One size'], fit: {ar: 'قصّة عادية', en: 'regular fit'},
@@ -152,5 +152,18 @@ export const suppliedProducts: Product[] = [{
  {src: '/images/products/burgundy-soiree-suit/portrait.jpg', alt: {ar: 'الجزء العلوي من بدلة السواريه النبيتي', en: 'Upper view of the burgundy Soiree suit'}},
  {src: '/images/products/burgundy-soiree-suit/detail.jpg', alt: {ar: 'تفاصيل قصّة بدلة السواريه النبيتي', en: 'Burgundy Soiree suit fit details'}},
  {src: '/images/products/burgundy-soiree-suit/fabric.jpg', alt: {ar: 'تفاصيل خامة بدلة السواريه النبيتي', en: 'Close-up of the burgundy Soiree suit fabric'}},
+ ],
+}, {
+ id: 'black-soiree-suit', colorGroup: 'soiree-suit',
+ name: {ar: 'بدلة سواريه سوداء', en: 'Black Soiree suit'},
+ category: 'suits', price: 900, color: 'black', availability: 'out-of-stock',
+ sizes: ['One size'], fit: {ar: 'قصّة عادية', en: 'regular fit'},
+ description: {ar: 'بدلة سواريه باللون الأسود من خامة الكرينكل بقصّة عادية.', en: 'A black Soiree suit in crinkle fabric with a regular fit.'},
+ sizing: {ar: 'مقاس واحد. قياسات القطعة غير متوفرة بعد.', en: 'One size. Garment measurements are not available yet.'},
+ images: [
+ {src: '/images/products/black-soiree-suit/front.jpg', alt: {ar: 'بدلة السواريه السوداء بإطلالة كاملة', en: 'Full-length view of the black Soiree suit'}},
+ {src: '/images/products/black-soiree-suit/portrait.jpg', alt: {ar: 'الجزء العلوي من بدلة السواريه السوداء', en: 'Upper view of the black Soiree suit'}},
+ {src: '/images/products/black-soiree-suit/detail.jpg', alt: {ar: 'تفاصيل قصّة بدلة السواريه السوداء', en: 'Black Soiree suit fit details'}},
+ {src: '/images/products/black-soiree-suit/fabric.jpg', alt: {ar: 'تفاصيل خامة بدلة السواريه السوداء', en: 'Close-up of the black Soiree suit fabric'}},
  ],
 }];
