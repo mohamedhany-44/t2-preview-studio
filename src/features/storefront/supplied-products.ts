@@ -88,4 +88,21 @@ export const suppliedProducts: Product[] = [{
     { src: '/images/products/white-treko-cardigan/detail.jpg', alt: { ar: 'تفاصيل خامة وأزرار وجيوب كارديجان التريكو الأبيض', en: 'Close-up of the white Treko cardigan fabric, buttons and pockets' } },
     { src: '/images/products/white-treko-cardigan/both-colors.jpg', alt: { ar: 'كارديجان التريكو باللونين الأبيض والأسود', en: 'The Treko cardigan shown in white and black' } },
   ],
+}, {
+  id: 'double-face-gabardine-jacket',
+  name: { ar: 'جاكيت جبردين دابل فيس', en: 'Double face gabardine jacket' },
+  category: 'jackets', price: 925, color: 'olive-beige', availability: 'ready',
+  sizes: ['One size'], fit: { ar: 'قصّة أوفر سايز', en: 'oversized fit' },
+  description: {
+    ar: 'جاكيت جبردين دابل فيس بقصّة أوفر سايز واسعة، يمكن ارتداؤه على الوجه الزيتوني أو البيج. جاكيت واحد بإطلالتين.',
+    en: 'An oversized, reversible gabardine jacket with an olive side and a beige side. One jacket, two looks.',
+  },
+  sizing: {
+    ar: 'مقاس واحد بقصّة أوفر سايز. قياسات القطعة غير متوفرة بعد.',
+    en: 'One size with an oversized fit. Garment measurements are not available yet.',
+  },
+  images: [
+    { src: '/images/products/double-face-gabardine-jacket/olive-side.jpg', alt: { ar: 'الوجه الزيتوني لجاكيت الجبردين الدابل فيس بتفاصيل بيج', en: 'Olive side of the reversible gabardine jacket with beige details' } },
+    { src: '/images/products/double-face-gabardine-jacket/beige-side.jpg', alt: { ar: 'الوجه البيج لجاكيت الجبردين الدابل فيس بتفاصيل زيتونية', en: 'Beige side of the reversible gabardine jacket with olive details' } },
+  ],
 }];

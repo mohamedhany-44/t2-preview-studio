@@ -21,3 +21,5 @@
 .swatch-brown{background:#3e2c27;}
 
 .swatch-white{background:#fff;border:1px solid var(--border);}
+
+.swatch-olive-beige{background:linear-gradient(135deg,#455e44 50%,#d8c8a7 50%);}
