@@ -1,0 +1,22 @@
+import type { Product } from './catalog';
+
+// Owner-supplied merchandise, kept separate from illustrative review fixtures.
+export const suppliedProducts: Product[] = [{
+  id: 'black-leather-jacket',
+  name: { ar: 'جاكيت جلد أسود', en: 'Black leather jacket' },
+  category: 'jackets', price: 950, color: 'black', availability: 'ready',
+  sizes: ['One size'],
+  description: {
+    ar: 'جاكيت جلد أسود بقصّة أوفر سايز واسعة، لإطلالة كاجوال سهلة التنسيق.',
+    en: 'A black leather jacket with an oversized fit for easy, casual styling.',
+  },
+  sizing: {
+    ar: 'مقاس واحد. نطاق الوزن التقريبي: ٥٥–٨٥ كجم، وفقًا لبيانات المتجر. الملاءمة تختلف حسب قياسات الجسم؛ قياسات القطعة غير متوفرة بعد.',
+    en: 'One size. Approximate weight guide: 55–85 kg, supplied by the store. Fit depends on body measurements; garment measurements are not available yet.',
+  },
+  images: [
+    { src: '/images/products/black-leather-jacket/front.jpg', alt: { ar: 'الجاكيت الجلد الأسود بقصّة أوفر سايز من الأمام', en: 'Front view of the oversized black leather jacket' } },
+    { src: '/images/products/black-leather-jacket/detail-1.jpg', alt: { ar: 'تفاصيل خامة الجلد الأسود والسحّاب والجيب', en: 'Close-up of the black leather texture, zipper and pocket' } },
+    { src: '/images/products/black-leather-jacket/detail-2.jpg', alt: { ar: 'تفاصيل كم وقصّة الجاكيت الجلد الأسود', en: 'Close-up of the black leather jacket sleeve and fit' } },
+  ],
+}];
