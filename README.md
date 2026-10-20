@@ -4,7 +4,7 @@ Arabic/English women's clothing storefront, migrated from the Lovable-generated 
 
 ## Current status
 
-This is a review preview, not a functioning online store. The 12 catalog entries, prices, options and discount code T2DEMO are fixtures. Checkout stays disabled. No orders, payments, deposit confirmations or customer accounts are created. Instagram links open the existing page; they do not send orders.
+This is a review preview, not a functioning online store. The catalog contains 18 owner-supplied color listings with real product photographs and details. Sample products and the test discount code have been removed. Search remains; filters, sorting and photo availability overlays were removed at the owner’s request. Sold-out listings remain visible with disabled bag actions. Checkout stays disabled. No orders, payments, deposit confirmations or customer accounts are created. Instagram links open the existing page; they do not send orders.
 
 Confirmed business settings: EGP; delivery across Egypt; Cairo EGP100 and all other governorates (including Giza) EGP150; estimated 7–14 calendar days for both ready-to-ship and preorder items. COD requires an EGP150 InstaPay/Vodafone Cash deposit deducted from the order total. Online payment will collect the full total. Current payment amounts are calculations only.
 
@@ -31,7 +31,7 @@ pnpm test:e2e
 pnpm exec wrangler deploy --dry-run
 ```
 
-Browser tests run the production build locally in Cloudflare's runtime and cover desktop/mobile, Arabic/English, search/reset, required variants, Cairo/Giza shipping, discounts, COD balance, the standalone logo and disabled checkout.
+Browser tests run the production build locally in Cloudflare's runtime and cover desktop/mobile, Arabic/English, search/reset, required variants, Cairo/Giza shipping, COD balance, the standalone logo and disabled checkout.
 
 To test a deployed preview instead of starting a local server, set T2_TEST_URL to its HTTPS URL before running pnpm test:e2e.
 
@@ -56,14 +56,18 @@ The migration is prepared on codex/cloudflare-preview so Lovable's main branch c
 
 ## Before accepting real orders
 
-- Claim the already-created Shopify development store and add the actual products, photographs, prices and size/color stock.
+- The owner has claimed tito-store-2.myshopify.com. Connect the real Shopify catalog and confirm size/color availability. Additional product entry is paused at the owner’s request.
 - Configure a Shopify Storefront API connection under the owner's account. Shopify account and runtime connector credentials are not exported in this Git repository.
-- Replace fixtures with Shopify data and validate cart, checkout and authoritative shipping/discount totals.
+- Replace the local catalog adapter with Shopify data and validate cart, checkout and authoritative shipping/discount totals.
 - Configure an Egypt-supported online payment provider in Shopify and complete its verification.
 - Confirm the receiving InstaPay/Vodafone Cash details directly in the payment setup. Track and verify each EGP150 deposit server-side; a screenshot or client checkbox alone cannot confirm payment. Release orders to fulfillment only after verification and calculate the courier balance from the verified order total.
 - Agree on the manual Bosta workflow or connect the owner's Bosta account, checking that courier COD amounts exclude already-paid deposits.
 - Finalize returns and privacy policies and provide a size guide where available.
 - Test successful/failed/cancelled payments, duplicate notifications, refunds and unpaid deposits using provider test tools before enabling checkout.
-- Remove review fixtures and noindex restrictions only as part of an approved launch.
+- Remove noindex restrictions only as part of an approved launch.
 
 Hosting migration alone does not complete Shopify, payment onboarding or deposit verification.
+
+## Latest review
+
+On 2026-10-21 all 14 deployed desktop/mobile browser checks passed. The owner requires automatic verification of COD deposits. See [launch-readiness.md](launch-readiness.md) for the payment decision and remaining gates. No payment provider or order backend is connected.
