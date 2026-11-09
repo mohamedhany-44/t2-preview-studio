@@ -14,7 +14,9 @@ The preview uses an in-memory cart and a fixture catalog. Checkout is disabled. 
 
 ## Run locally
 
-Use Node.js 24 and Bun. The repository tracks `bun.lock`. From a terminal with access to this private GitHub repository:
+Use Node.js 24 and Bun 1.3.14. The repository tracks `bun.lock`. On Windows, use a WSL2 Linux terminal for Alignerr sessions. Run `wsl --list --verbose` in PowerShell and confirm your distribution shows version 2.
+
+From a terminal with access to this private GitHub repository:
 
 ```sh
 git clone https://github.com/mohamedhany-44/t2-preview-studio.git
@@ -23,7 +25,9 @@ bun install --frozen-lockfile
 bun run dev
 ```
 
-Open the local URL printed by Vite. Leave cloud integrations disconnected for the storefront demo. If you later configure a backend, put environment settings in ignored local files or your deployment's secret store. Only browser-safe settings belong in `VITE_*` variables.
+Open the local URL printed by Vite. The demo catalog and cart run without a `.env` file. For local review, leave cloud integrations disconnected and use synthetic data.
+
+If you configure a backend later, use an ignored local environment file or your deployment's secret store. Only browser-safe settings belong in `VITE_*` variables. Keep service-role keys and cron secrets server-side. Before connecting a database, verify that row-level security prevents anonymous access to private data.
 
 ```sh
 bun run test

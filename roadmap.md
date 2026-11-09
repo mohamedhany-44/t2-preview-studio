@@ -11,3 +11,5 @@ The current baseline is a bilingual storefront with a fixture catalog, in-memory
 | 5 | Record a mobile performance baseline for the collection and a product detail page. Address the largest measured rendering or transfer cost. | Compare before and after under the same viewport and throttling settings, and keep the browser flow green. |
 
 Production integrations are a separate milestone. Keep checkout disabled during this work and use synthetic inputs with no live payment or customer systems.
+
+For each change, run `bun run test`, `bun run build`, and `bun run lint` from a clean install. Record the browser, viewport, and locale for manual checks. Before enabling checkout, use a separate test backend to verify anonymous and cross-account access restrictions, duplicate payment callbacks, and failed payment recovery.
