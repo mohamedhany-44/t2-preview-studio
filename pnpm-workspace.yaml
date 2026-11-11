@@ -1,0 +1,8 @@
+packages:
+  - .
+
+# Preserve the previous 24-hour minimum package release age.
+minimumReleaseAge: 1440
+allowBuilds:
+  esbuild: true
+  workerd: true

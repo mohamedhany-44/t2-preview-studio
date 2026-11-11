@@ -14,4 +14,6 @@
 - Keep language, filters, variants in cart and checkout preview choices in a shared in-memory provider around the route outlet; navigation/language changes preserve state without authoritative order or payment storage.
 - Store all visual styling and semantic color tokens in the global design system; garment SVGs are explicitly illustrative demo assets, not merchandise photography.
 - Checkout remains disabled until Shopify and a verified payment/deposit flow are configured; do not create server orders or collect customer details in the review preview.
-- Lovable Cloud is connected for launch work only: application tables stay empty during review, so no accounts, stored orders or payment/deposit state are persisted there until Shopify, gateway and deposit verification are configured; keep demo catalog fixtures behind the storefront adapter instead of seeding them into the database.
+- The independent Cloudflare preview must run without Lovable Cloud or Supabase credentials. The old backend is retained unchanged; a read-only check on 2026-10-16 found no public application tables, auth users, storage buckets or objects. Do not reconnect or delete that backend as part of frontend changes.
+- Use the original logo at public/images/t2-logo.png. Do not restore Lovable-only /__l5e/ asset URLs.
+- Keep review deployments noindex with checkout disabled until real Shopify catalog, authoritative totals and deposit verification have been tested. Store payment secrets only in the deployment platform, never in client code or Git.
